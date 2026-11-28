@@ -234,7 +234,7 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 <div class="bar"><span class="brand">Simulador de emprendimiento</span><button class="link" id="volver" type="button">Volver al inicio</button></div>
 <div class="head">
 <h1 id="appTitle" tabindex="-1">¿Tu negocio funcionaría en la vida real?</h1>
-<p class="goal"><span><b>Tu reto:</b> empiezas con <span class="num">S/ 3,000</span>. Termina las 8 semanas con <b>más de <span class="num">S/ 3,000</span> en caja</b>.</span><span class="hint">Los valores iniciales no lo logran: ajústalos.</span></p>
+<p class="goal"><span><b>Tu reto:</b> empiezas con <span class="num capT">S/ 3,000</span>. Termina las 8 semanas con <b>más de <span class="num capT">S/ 3,000</span> en caja</b>.</span><span class="hint">Los valores iniciales no lo logran: ajústalos.</span></p>
 </div>
 
 <div class="grid">
@@ -257,6 +257,8 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 
 <section class="panel" aria-labelledby="h-dec">
 <h2 id="h-dec">Paso 2: Toma tus decisiones</h2>
+<div class="field" style="margin-top:4px"><div class="top"><label for="cap">Dinero con el que empiezas</label><span class="val"><span aria-hidden="true">S/</span><input class="in" id="capN" type="number" inputmode="numeric" min="500" max="20000" step="100" aria-label="Dinero con el que empiezas, en soles"></span></div>
+<input type="range" id="cap" min="500" max="20000" step="100" value="3000"><small id="hCap">Con más dinero aguantas más semanas malas, pero el negocio igual tiene que ganar: el reto es terminar con más de lo que pusiste.</small></div>
 <div class="field"><div class="top"><label for="precio">Precio de venta</label><span class="val"><span aria-hidden="true">S/</span><input class="in" id="precioN" type="number" inputmode="decimal" aria-label="Precio de venta en soles"></span></div>
 <input type="range" id="precio"><small id="hPrecio"></small></div>
 <div class="field"><div class="top"><label for="prod">Unidades que produces por semana</label><span class="val"><input class="in" id="prodN" type="number" inputmode="numeric" aria-label="Unidades por semana"></span></div>
@@ -277,14 +279,14 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 <span class="badge" id="vBadge"></span>
 <h2 id="vTitle"></h2>
 <p class="why" id="vWhy"></p>
-<div class="amt"><strong class="num" id="vNum">S/ 0</strong><span>en caja al final de la semana 8.<br>Empezaste con <b class="num">S/ 3,000</b>: <b class="num" id="vDiff"></b></span></div>
+<div class="amt"><strong class="num" id="vNum">S/ 0</strong><span>en caja al final de la semana 8.<br>Empezaste con <b class="num capT">S/ 3,000</b>: <b class="num" id="vDiff"></b></span></div>
 <p class="split" id="vSplit"></p>
 <div class="cta" id="vCta" hidden><button class="btn" id="guardar2" type="button">Guardar este intento</button><button class="btn sec" id="otra2" type="button">¿Aguanta otras semanas?</button></div>
 </div>
 
 <div class="figwrap">
 <h3>Tu dinero en caja, semana a semana</h3>
-<div class="legend"><span><i></i>Dinero en caja</span><span><i class="d"></i>Lo que pusiste (S/ 3,000)</span><span id="legIni"></span></div>
+<div class="legend"><span><i></i>Dinero en caja</span><span><i class="d"></i>Lo que pusiste (<span class="capT">S/ 3,000</span>)</span><span id="legIni"></span></div>
 <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Gráfico del dinero en caja en cada semana"></svg></div>
 </div>
 
@@ -302,7 +304,7 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 <p><b>Lo que te queda por unidad</b> (margen) = precio − costo por unidad. Con eso pagas los gastos fijos.</p>
 <p><b>Ventas mínimas para no perder</b> (punto de equilibrio) = (gastos fijos + publicidad) ÷ lo que te queda por unidad.</p>
 <p><b>Clientes</b>: si cobras más que la competencia, te compran mucho menos. La publicidad, el evento de la semana y un poco de azar también cuentan. Si el producto se malogra, lo que no vendes se pierde; si no, queda guardado.</p>
-<p><b>Caja</b> = S/ 3,000 − equipamiento + los resultados de cada semana. Si la caja baja de cero, el negocio cierra.</p>
+<p><b>Caja</b> = dinero con el que empiezas − equipamiento + los resultados de cada semana. Si la caja baja de cero, el negocio cierra.</p>
 <p>Todos los costos y precios son valores de ejemplo para practicar, no datos reales del mercado.</p>
 </div></details>
 
@@ -339,7 +341,7 @@ const EV=[
  {t:'Te recomendaron en redes',d:1.3,c:1,p:.10},
  {t:'Feriado largo: poca gente',d:.7,c:1,p:.06}
 ];
-const CAP=3000,SEM=8,$=id=>document.getElementById(id);
+let CAP=3000;const SEM=8,$=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const soles=v=>(v<0?'−':'')+'S/ '+Math.round(Math.abs(v)).toLocaleString('en-US');
 const soles2=v=>'S/ '+(+v).toFixed(2);
@@ -371,7 +373,7 @@ function own(){
   const v=id=>parseFloat($(id).value);
   const n={id:'own',n:($('oNom').value.trim()||'Mi producto'),u:'unidad',us:'unidades',costo:v('oCosto'),ref:v('oRef'),fijos:v('oFijos'),inv:v('oInv'),dem:Math.round(v('oDem')),per:$('oPer').checked,d:''};
   const errs=[];
-  [['oCosto',n.costo>0,'Escribe un costo mayor que 0. Ejemplo: 4.'],['oRef',n.ref>0,'Escribe un precio mayor que 0. Ejemplo: 10.'],['oFijos',n.fijos>=0,'Escribe 0 o más. Si no pagas alquiler, pon 0.'],['oInv',n.inv>=0&&n.inv<CAP,'Debe ser menor que S/ 3,000, tu dinero inicial.'],['oDem',n.dem>=1,'Escribe 1 o más clientes por semana.']].forEach(([id,ok,m])=>{$(id).setAttribute('aria-invalid',!ok);$('e'+id).hidden=ok;$('e'+id).textContent=ok?'':m;if(!ok)errs.push(m)});
+  [['oCosto',n.costo>0,'Escribe un costo mayor que 0. Ejemplo: 4.'],['oRef',n.ref>0,'Escribe un precio mayor que 0. Ejemplo: 10.'],['oFijos',n.fijos>=0,'Escribe 0 o más. Si no pagas alquiler, pon 0.'],['oInv',n.inv>=0&&n.inv<CAP,`Debe ser menor que ${soles(CAP)}, tu dinero inicial.`],['oDem',n.dem>=1,'Escribe 1 o más clientes por semana.']].forEach(([id,ok,m])=>{$(id).setAttribute('aria-invalid',!ok);$('e'+id).hidden=ok;$('e'+id).textContent=ok?'':m;if(!ok)errs.push(m)});
   $('oErr').hidden=!errs.length;$('oErr').textContent=errs.length?'Corrige los campos marcados en rojo para ver tu resultado.':'';
   return errs.length?null:n;
 }
@@ -442,7 +444,7 @@ function draw(){
   const pts=vals.map((v,i)=>[x(i),y(v)]);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
   g+=`<polyline class="${A?'draw':''}" style="--len:${Math.ceil(len)}" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   vals.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#fff" stroke="${v<0?'#b8392f':col}" stroke-width="2.5"/>`;if(W>=520||i%2===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="#46506a">${i===0?'Inicio':'Sem '+i}</text>`});
-  $('legIni').textContent=`Inicio = S/ 3,000 − equipamiento ${soles(R.n.inv)}`;
+  $('legIni').textContent=`Inicio = ${soles(CAP)} − equipamiento ${soles(R.n.inv)}`;
   s.setAttribute('aria-label',`Gráfico: empiezas con ${soles(vals[0])} y terminas la semana 8 con ${soles(R.caja)}.`);
   s.innerHTML=g;
 }
@@ -451,7 +453,12 @@ function anunciar(t){clearTimeout(tAn);tAn=setTimeout(()=>{$('anuncio').textCont
 function kpi(id,label,val,cls,exp){return `<div class="kpi"><div class="k"><span>${label}</span><button class="q" type="button" aria-expanded="false" aria-controls="e-${id}" aria-label="Cómo se calcula: ${label}">?</button></div><div class="v num ${cls}">${val}</div><p class="exp" id="e-${id}" hidden>${exp}</p></div>`}
 function run(){
   const n=st.neg;
-  $('resultados').classList.toggle('res-invalid',!!n.invalid);
+  const capV=+$('cap').value;CAP=capV;$('capN').value=capV;$('cap').style.setProperty('--p',((capV-500)/(19500)*100)+'%');$('cap').setAttribute('aria-valuetext',soles(capV));
+  document.querySelectorAll('.capT').forEach(e=>e.textContent=soles(CAP));
+  const sinPlata=!n.invalid&&n.inv>=CAP;
+  $('resultados').classList.toggle('res-invalid',!!n.invalid||sinPlata);
+  if(sinPlata){st.res=null;$('vBadge').textContent='No alcanza';$('vTitle').textContent='Tu dinero no alcanza para empezar';$('vWhy').textContent=`El equipamiento cuesta ${soles(n.inv)} y empiezas con ${soles(CAP)}. Sube el dinero con el que empiezas o elige otro negocio.`;$('cash').className='cash invalid bad';$('kpis').innerHTML='';$('tips').innerHTML='';$('chart').innerHTML='';$('tabla').tBodies[0].innerHTML='';
+    const dk=$('dock');dk.className='dock bad';$('dBadge').textContent='No alcanza';$('dNum').textContent='';$('dDelta').textContent='';$('dTxt').textContent='Tu dinero no cubre el equipamiento';anunciar('Tu dinero no alcanza para el equipamiento.');return}
   if(n.invalid){st.res=null;$('vBadge').textContent='Faltan datos';$('vTitle').textContent='Completa los datos de tu idea';$('vWhy').textContent='Corrige los campos marcados en rojo en el Paso 1 y aquí aparecerá tu resultado.';$('cash').className='cash invalid';$('kpis').innerHTML='';$('tips').innerHTML='';$('chart').innerHTML='';$('tabla').tBodies[0].innerHTML='';$('hPrecio').textContent='';$('hProd').textContent='';
     const dk=$('dock');dk.className='dock';$('dBadge').textContent='Faltan datos';$('dNum').textContent='';$('dDelta').textContent='';$('dTxt').textContent='Completa los datos de tu idea';anunciar('Faltan datos de tu idea.');return}
   const R=simular();st.res=R;
@@ -463,7 +470,7 @@ function run(){
   $('hProd').textContent=isFinite(R.pe)?`Para no perder necesitas vender al menos ${Math.ceil(R.pe)} por semana.`:'Con este precio no hay forma de no perder: sube el precio.';
   const [cl,bd,ti,wh]=veredicto(R);
   $('cash').className='cash '+cl;$('vBadge').textContent=bd;$('vTitle').textContent=ti;$('vWhy').textContent=wh;
-  const diff=R.caja-CAP;$('vDiff').textContent=(diff>=0?'ganaste ':'te faltan ')+soles(Math.abs(diff));
+  const diff=Math.round(R.caja)-CAP;$('vDiff').textContent=(diff>=0?'ganaste ':'te faltan ')+soles(Math.abs(diff));
   $('vSplit').innerHTML=`Semanas: <b class="num">${R.gan>=0?'+':''}${soles(R.gan)}</b> · Equipamiento: <b class="num">−${soles(R.n.inv)}</b> · Caja final: <b class="num">${soles(R.caja)}</b>`;
   $('vCta').hidden=cl!=='good';
   const prev=st.shown;contar($('vNum'),st.shown,R.caja,st.anim?1000:300);st.shown=R.caja;
@@ -480,25 +487,27 @@ function run(){
   const dk=$('dock');dk.className='dock '+cl;$('dBadge').textContent=bd;$('dNum').textContent=soles(R.caja);$('dTxt').textContent=isFinite(R.pe)?`en caja · mínimo ${Math.ceil(R.pe)} por semana`:'en caja · el precio no cubre el costo';
   anunciar(`${bd}. Caja final ${soles(R.caja)}. ${ti.replace(/[.!¡]/g,'')}.`);
   draw();st.anim=false;
-  save('simState',{seed:st.seed,neg:n.id,p,q,pub,own:{nom:$('oNom').value,c:$('oCosto').value,r:$('oRef').value,f:$('oFijos').value,i:$('oInv').value,d:$('oDem').value,per:$('oPer').checked}});
+  save('simState',{cap:CAP,seed:st.seed,neg:n.id,p,q,pub,own:{nom:$('oNom').value,c:$('oCosto').value,r:$('oRef').value,f:$('oFijos').value,i:$('oInv').value,d:$('oDem').value,per:$('oPer').checked}});
 }
 function rank(){
   const L=load('simRank2',[]);
-  $('rank').innerHTML=L.length?L.map(r=>`<li><b>${r.n}</b>: caja final <b class="num">${soles(r.c)}</b><br><small>Precio ${soles2(r.p)}, ${r.q} por semana, publicidad ${soles(r.pub)} · ${r.f}</small></li>`).join(''):'<li>Aún no guardas intentos. Guárdalos para compararlos.</li>';
+  $('rank').innerHTML=L.length?L.map(r=>`<li><b>${r.n}</b>: caja final <b class="num">${soles(r.c)}</b><br><small>Empezó con ${soles(r.cap||3000)} · precio ${soles2(r.p)}, ${r.q} por semana, publicidad ${soles(r.pub)} · ${r.f}</small></li>`).join(''):'<li>Aún no guardas intentos. Guárdalos para compararlos.</li>';
   $('borrar').hidden=!L.length;return L;
 }
 /* eventos */
 $('biz').innerHTML=NEG.map(n=>`<button type="button" data-id="${n.id}" aria-pressed="false">${n.n}</button>`).join('')+`<button type="button" class="own" data-id="own" aria-pressed="false">Mi propia idea: escribir mis costos</button>`;
 $('biz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setNeg(b.dataset.id==='own'?{id:'own'}:NEG.find(n=>n.id===b.dataset.id))});
 ['oNom','oCosto','oRef','oFijos','oInv','oDem','oPer'].forEach(id=>$(id).addEventListener('input',()=>setNeg({id:'own'},true)));
+$('cap').addEventListener('input',()=>{CAP=+$('cap').value;if(st.neg.id==='own'||st.neg.invalid)setNeg({id:'own'},true);else run()});
+$('capN').addEventListener('change',()=>{$('cap').value=Math.min(20000,Math.max(500,Math.round((+$('capN').value||0)/100)*100));$('cap').dispatchEvent(new Event('input'))});
 ['precio','prod','pub'].forEach(id=>{$(id).addEventListener('input',run);$(id+'N').addEventListener('change',()=>{const r=$(id),v=Math.min(+r.max,Math.max(+r.min,+$(id+'N').value||0));r.value=v;run()})});
 const otraF=()=>{st.seed=Math.floor(Math.random()*1e5);st.anim=true;run()};$('otra').addEventListener('click',otraF);$('otra2').addEventListener('click',otraF);
 $('guardar2').addEventListener('click',()=>{$('guardar').click();$('guardar').closest('details').open=true;$('guardar2').textContent='Guardado en tu ranking'});
 $('reset').addEventListener('click',()=>{iniciales(st.neg);st.anim=true;run()});
 $('kpis').addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$(b.getAttribute('aria-controls')).hidden=!o});
-$('guardar').addEventListener('click',()=>{const R=st.res;if(!R||R.invalid)return;const L=load('simRank2',[]);const k=[R.n.n,R.precio,R.q,R.pub,Math.round(R.caja)].join('|');
+$('guardar').addEventListener('click',()=>{const R=st.res;if(!R||R.invalid)return;const L=load('simRank2',[]);const k=[CAP,R.n.n,R.precio,R.q,R.pub,Math.round(R.caja)].join('|');
   if(L.some(r=>r.k===k)){$('gMsg').textContent='Este intento ya estaba guardado.';return}
-  L.push({k,n:R.n.n,p:R.precio,q:R.q,pub:R.pub,c:Math.round(R.caja),f:new Date().toLocaleDateString('es-PE')});L.sort((a,b)=>b.c-a.c);save('simRank2',L.slice(0,10));rank();$('gMsg').textContent='Intento guardado en tu ranking.'});
+  L.push({k,cap:CAP,n:R.n.n,p:R.precio,q:R.q,pub:R.pub,c:Math.round(R.caja),f:new Date().toLocaleDateString('es-PE')});L.sort((a,b)=>b.c-a.c);save('simRank2',L.slice(0,10));rank();$('gMsg').textContent='Intento guardado en tu ranking.'});
 $('borrar').addEventListener('click',()=>{save('simRank2',[]);rank();$('gMsg').textContent='Ranking borrado.'});
 $('dVer').addEventListener('click',()=>{$('resultados').scrollIntoView({behavior:RM?'auto':'smooth'})});
 const ro=new ResizeObserver(()=>draw());ro.observe($('fig'));
@@ -510,7 +519,7 @@ $('empezar').addEventListener('click',()=>{try{history.pushState(null,'','#simul
 $('volver').addEventListener('click',()=>{if(location.hash==='#simulador'&&history.length>1)history.back();else vista(false,true)});
 addEventListener('popstate',()=>vista(location.hash==='#simulador',true));
 /* restaurar */
-const S=load('simState',null);if(S&&S.seed!=null)st.seed=S.seed;
+const S=load('simState',null);if(S&&S.seed!=null)st.seed=S.seed;if(S&&S.cap){$('cap').value=S.cap;CAP=+S.cap}
 if(S&&S.own){$('oNom').value=S.own.nom;$('oCosto').value=S.own.c;$('oRef').value=S.own.r;$('oFijos').value=S.own.f;$('oInv').value=S.own.i;$('oDem').value=S.own.d;$('oPer').checked=S.own.per}
 const n0=S?(S.neg==='own'?{id:'own'}:NEG.find(n=>n.id===S.neg)||NEG[0]):NEG[0];
 setNeg(n0);
