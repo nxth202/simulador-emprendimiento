@@ -3,159 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prueba tu idea de negocio antes de arriesgar tu dinero.">
 <title>Simulador de emprendimiento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
 <style>
-/* VOICE: claro y practico, como un cuaderno de caja de un negocio escolar
-   IDEA: el libro de caja: cada semana es una fila, la caja final es el veredicto
-   PICTURE: el simulador mismo, con la curva de caja grande junto a los controles
-   COLOUR and TYPE: blanco, tinta, rojo de alerta, pizarra; Source Serif 4 + Inter
-   LAYOUT: controles a la izquierda, resultado a la derecha; se apila en movil */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d3);--panel:light-dark(#e3ecf0,#18262d);--rule:light-dark(#c9d6dc,#2a3a42);--ok:light-dark(#1f7a4d,#5cc98f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: juvenil y con energia, como una app de finanzas para estudiantes
+   IDEA: un panel de control de vidrio sobre una aurora de colores
+   PICTURE: el simulador mismo; la caja final grande y la curva que se dibuja
+   COLOUR and TYPE: noche violeta, aurora violeta-magenta-cian, menta para ganar, coral para perder; Sora + Plus Jakarta Sans
+   LAYOUT: inicio en dos columnas; simulador con controles a la izquierda y resultados a la derecha */
+:root{color-scheme:dark;--bg:#0b0a1f;--ink:#f5f3ff;--mute:#b9b4d9;--vio:#7c5cff;--mag:#ff4fa3;--cya:#22d3ee;--amb:#ffc857;--ok:#4ade80;--red:#ff6b81;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.14);--edge:rgba(255,255,255,.22);--rule:rgba(255,255,255,.12)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:24px;margin-bottom:12px}h3{font-size:19px}
-.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
-.lead{color:var(--mute);max-width:70ch;margin:10px 0 0}
-.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.step{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:24px}
-.step p.n{margin:0 0 6px;color:var(--red);font-weight:700;font-size:14px}
-.biz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.biz button{min-height:44px;text-align:left;padding:10px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.biz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-.field{margin:14px 0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Sora,"Plus Jakarta Sans",sans-serif;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
+/* aurora */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1a1440 0%,var(--bg) 60%)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:48vmax;height:48vmax;background:var(--vio);top:-14vmax;left:-10vmax}
+.aurora i:nth-child(2){width:40vmax;height:40vmax;background:var(--mag);top:10vmax;right:-14vmax;animation-delay:-6s;opacity:.4}
+.aurora i:nth-child(3){width:36vmax;height:36vmax;background:var(--cya);bottom:-16vmax;left:20vmax;animation-delay:-12s;opacity:.35}
+.aurora::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 80%)}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+/* liquid glass */
+.glass{position:relative;background:linear-gradient(135deg,var(--glass2),var(--glass) 45%,rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 24px 60px rgba(4,2,20,.45);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 10% 0%,rgba(255,255,255,.22),transparent 45%);pointer-events:none;z-index:-1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;font-weight:600;font-size:14px;background:rgba(255,255,255,.1);border:1px solid var(--edge);backdrop-filter:blur(12px)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.grad{background:linear-gradient(90deg,#c4b5fd,var(--mag) 45%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{position:relative;overflow:hidden;min-height:48px;padding:12px 22px;border-radius:99px;border:0;font:700 16px "Plus Jakarta Sans",sans-serif;color:#fff;cursor:pointer;background:linear-gradient(120deg,var(--vio),var(--mag));box-shadow:0 10px 30px rgba(124,92,255,.45),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,box-shadow .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,79,163,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.alt{background:rgba(255,255,255,.1);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(12px)}
+.btn.alt::after{display:none}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cya);outline-offset:3px}
+/* inicio */
+.start{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(32px,6vw,80px)}
+.start h1{font-size:clamp(38px,5.2vw,62px);margin-top:16px}
+.lead{color:var(--mute);font-size:18px;max-width:58ch;margin:18px 0 0}
+.steps{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s}.steps li:hover{transform:translateX(6px)}
+.steps li::before{content:counter(s);width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--vio),var(--mag));font:800 18px Sora,sans-serif;box-shadow:0 6px 18px rgba(124,92,255,.5)}
+.steps b{display:block}.steps span{color:var(--mute);font-size:15px}
+.go{font-size:18px;padding:16px 30px;min-height:56px}
+.demo{padding:26px}
+.demo .k{color:var(--mute);font-size:14px;margin:0}
+.demo .num{font:800 clamp(44px,6vw,64px)/1 Sora,sans-serif;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.demo .ok{color:var(--ok);font-weight:700;margin:0}
+.demo svg{width:100%;height:170px;display:block;margin-top:16px;overflow:visible}
+.demo .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.demo .row div{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);font-size:13px;color:var(--mute)}
+.demo .row b{display:block;color:var(--ink);font-size:16px}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.up{opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}.d5{animation-delay:.5s}
+/* app */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+.back{background:none;border:0;color:var(--mute);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:44px;padding:0}
+.back:hover{color:var(--ink)}
+.hero{padding:8px 0 26px}
+.hero h1{font-size:clamp(30px,4.4vw,50px)}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:48px}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:24px}
+.step+.step{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
+.n{margin:0 0 6px;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--amb)}
+h3{font-size:20px}
+.biz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.biz button{min-height:46px;text-align:left;padding:10px 14px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:all .2s}
+.biz button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.biz button[aria-pressed=true]{background:linear-gradient(120deg,var(--vio),var(--mag));border-color:transparent;box-shadow:0 8px 22px rgba(124,92,255,.45)}
+.note{font-size:13.5px;color:var(--mute)}
+.cap{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);font-size:15px}
+.cap b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.field{margin:16px 0}
 .field label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
-.field label output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--slate)}
+.field output{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--cya);font-weight:700}
 .field small{display:block;color:var(--mute);font-size:13px}
-input[type=range]{width:100%;height:44px;accent-color:var(--red)}
-.cap{background:var(--panel);padding:12px 14px;font-size:15px}
-.cap b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.btn{min-height:44px;padding:10px 16px;font:600 15px Inter,sans-serif;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink)}
-.verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;border-top:6px solid var(--slate);padding-top:14px}
-.verdict.bad{border-color:var(--red)}.verdict.good{border-color:var(--ok)}
-.verdict h2{font-size:clamp(26px,3.4vw,38px);margin:0}
-.big{font:700 clamp(34px,5vw,56px)/1 "Source Serif 4",serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
-.big small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--mag),var(--amb))}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--mag),var(--amb))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{padding:26px}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.badge{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px;background:rgba(34,211,238,.16);color:var(--cya);margin-bottom:10px}
+.verdict.good .badge{background:rgba(74,222,128,.16);color:var(--ok)}
+.verdict.bad .badge{background:rgba(255,107,129,.16);color:var(--red)}
+.verdict h2{font-size:clamp(26px,3.4vw,38px)}
 .why{margin:8px 0 0;color:var(--mute)}
-.fig{position:relative;min-height:300px;margin:18px 0 8px;background:var(--panel)}
+.big{font:800 clamp(38px,5.4vw,60px)/1 Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.verdict.good .big{color:var(--ok);text-shadow:0 0 30px rgba(74,222,128,.35)}
+.verdict.bad .big{color:var(--red);text-shadow:0 0 30px rgba(255,107,129,.35)}
+.big small{display:block;font:500 13px "Plus Jakarta Sans",sans-serif;color:var(--mute);margin-top:6px;text-shadow:none}
+.fig{position:relative;min-height:300px;margin:22px 0 8px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--rule)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--rule)}
-.kpi{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.grow.n0{transform-origin:top}
+@keyframes grow{from{transform:scaleY(0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.kpi{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--rule);transition:transform .2s}
+.kpi:hover{transform:translateY(-3px)}
 .kpi span{display:block;color:var(--mute);font-size:13px}
-.kpi b{font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tips{margin:18px 0;padding:0;list-style:none}
-.tips li{padding:10px 0 10px 14px;border-left:3px solid var(--red);margin-bottom:8px;background:var(--panel);padding-right:12px}
-.tips li.g{border-color:var(--ok)}
+.kpi b{font:700 21px Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tips{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tips li{padding:12px 16px;border-radius:16px;background:rgba(255,107,129,.12);border:1px solid rgba(255,107,129,.3)}
+.tips li.g{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.3)}
+.ledger{margin-top:24px}
+.ledger h3{margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 td.ev{white-space:normal;color:var(--mute);font-size:13px}
-td.neg{color:var(--red);font-weight:600}
-details{border-top:1px solid var(--rule);padding:12px 0}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-.calc p{margin:8px 0}.calc code{background:var(--panel);padding:1px 5px}
-.rank li{font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--mute)}
-footer{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.verdict{grid-template-columns:minmax(0,1fr)}.big{text-align:left}}
-.start{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;margin:0 auto}
-.start h1{font-size:clamp(40px,6vw,68px)}
-.start .lead{font-size:18px;margin-top:16px}
-.start ol{list-style:none;padding:0;margin:26px 0;display:grid;gap:12px;counter-reset:s}
-.start li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
-.start li::before{content:counter(s);width:40px;height:40px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 18px "Source Serif 4",serif}
-.start li b{display:block}
-.start li span{color:var(--mute);font-size:15px}
-.go{font-size:18px;padding:14px 26px;min-height:52px}
-.card{background:var(--panel);padding:22px;border-top:6px solid var(--ok)}
-.card .big{text-align:left;margin:6px 0 2px}
-.card svg{width:100%;height:150px;display:block;margin-top:14px}
-.back{background:none;border:0;color:var(--slate);font:600 15px Inter,sans-serif;cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
-@media(max-width:800px){.start{grid-template-columns:minmax(0,1fr);min-height:auto}}
+td.neg{color:var(--red);font-weight:700}
+details{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:36px}
+.calc p{margin:8px 0;color:var(--mute)}.calc b{color:var(--ink)}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13px;text-align:center}
+.scroll{overflow-x:auto}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:no-preference){.line{transition:opacity .3s}}
+@media(max-width:800px){.start{grid-template-columns:minmax(0,1fr);min-height:auto}.demo{order:2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.verdict{grid-template-columns:minmax(0,1fr)}.big{text-align:left}.panel,.res{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.up{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(30,24,70,.92)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<section class="start" id="inicio" aria-label="Pantalla de inicio">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section class="wrap start" id="inicio" aria-label="Pantalla de inicio">
 <div>
-<span class="tab">Simulador de emprendimiento</span>
-<h1>¿Tu negocio funcionaría en la vida real?</h1>
-<p class="lead">Prueba tu idea de negocio aquí antes de arriesgar tu dinero. Tomas decisiones como si fuera de verdad y ves en el momento si ganarías o perderías.</p>
-<ol>
+<span class="pill up">Simulador de emprendimiento</span>
+<h1 class="up d1">¿Tu negocio funcionaría <span class="grad">en la vida real?</span></h1>
+<p class="lead up d2">Prueba tu idea de negocio aquí antes de arriesgar tu dinero. Tomas decisiones como si fuera de verdad y ves en el momento si ganarías o perderías.</p>
+<ol class="steps up d3">
 <li><div><b>Elige tu negocio</b><span>Cafetería, tienda de ropa, pastelería, bowls saludables o polos estampados.</span></div></li>
 <li><div><b>Toma tus decisiones</b><span>Pon tu precio, decide cuánto produces y cuánto gastas en publicidad.</span></div></li>
 <li><div><b>Mira qué pasa en 8 semanas</b><span>Clientes, competencia y sorpresas. Al final sabrás si tu negocio funciona.</span></div></li>
 </ol>
-<button class="btn go" id="empezar" type="button">Empezar la simulación</button>
-<p class="note" style="margin-top:14px">No necesitas crear cuenta ni instalar nada.</p>
+<div class="up d4"><button class="btn go" id="empezar" type="button">Empezar la simulación</button>
+<p class="note" style="margin-top:14px">No necesitas crear cuenta ni instalar nada.</p></div>
 </div>
-<div class="card" aria-hidden="true">
-<p class="note" style="margin:0">Ejemplo: pastelería, semana 8</p>
-<div class="big">S/ 4,120<small>dinero en caja</small></div>
-<p style="margin:0;font-weight:600;color:var(--ok)">Tu negocio sería rentable</p>
-<svg viewBox="0 0 300 150" preserveAspectRatio="none"><polyline points="0,120 37,112 75,96 112,100 150,78 187,64 225,70 262,44 300,30" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><line x1="0" y1="140" x2="300" y2="140" stroke="var(--rule)" stroke-width="2"/></svg>
+<div class="glass demo up d5 float" aria-hidden="true">
+<p class="k">Ejemplo · Pastelería · semana 8</p>
+<div class="num" id="demoNum">S/ 0</div>
+<p class="ok">Tu negocio sería rentable</p>
+<svg viewBox="0 0 300 170" preserveAspectRatio="none">
+<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#ff4fa3"/><stop offset="1" stop-color="#ffc857"/></linearGradient>
+<linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fa3" stop-opacity=".35"/><stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/></linearGradient></defs>
+<path d="M0,135 L37,126 L75,108 L112,113 L150,88 L187,72 L225,79 L262,50 L300,32 L300,170 L0,170Z" fill="url(#ga)"/>
+<polyline class="draw" style="--len:420" points="0,135 37,126 75,108 112,113 150,88 187,72 225,79 262,50 300,32" fill="none" stroke="url(#gl)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="row"><div>Ventas<b>1,236</b></div><div>Precio<b>S/ 8</b></div><div>Equilibrio<b>30/sem</b></div></div>
 </div>
 </section>
-<div id="app" hidden>
-<header class="band"><div class="wrap">
-<button class="back" id="volver" type="button">Volver al inicio</button><br>
-<span class="tab">Prototipo · Fase Prototipar</span>
-<h1>¿Mi negocio funcionaría en la vida real?</h1>
-<p class="lead">Elige un negocio, decide tu precio, cuánto produces y cuánto inviertes en publicidad. El simulador corre 8 semanas de mercado, con clientes, competencia y eventos sorpresa, y te dice si ganas o pierdes antes de arriesgar dinero real.</p>
-</div></header>
 
-<main class="band" style="padding-top:0"><div class="wrap grid">
-<section aria-label="Decisiones">
+<div id="app" hidden>
+<div class="wrap">
+<div class="top"><button class="back" id="volver" type="button">&larr; Volver al inicio</button><span class="pill">Prototipo</span></div>
+<div class="hero"><h1>¿Mi negocio funcionaría <span class="grad">en la vida real?</span></h1>
+<p class="lead">Elige un negocio, decide tu precio, cuánto produces y cuánto inviertes en publicidad. El simulador corre 8 semanas de mercado y te dice si ganas o pierdes.</p></div>
+
+<div class="grid">
+<section class="glass panel" aria-label="Decisiones">
   <div class="step"><p class="n">Paso 1</p><h3>Elige tu emprendimiento</h3>
-    <div class="biz" id="biz" role="group" aria-label="Tipo de negocio" style="margin-top:10px"></div>
+    <div class="biz" id="biz" role="group" aria-label="Tipo de negocio"></div>
     <p class="note" id="bizInfo"></p>
   </div>
   <div class="step"><p class="n">Paso 2</p><h3>Invierte tu capital</h3>
-    <p class="cap" style="margin-top:10px">Capital inicial: <b>S/ 3,000</b>. Equipamiento del negocio: <b id="inv"></b>. Te queda en caja: <b id="cajaIni"></b>.</p>
+    <p class="cap">Capital inicial: <b>S/ 3,000</b>. Equipamiento: <b id="inv"></b>. Te queda en caja: <b id="cajaIni"></b>.</p>
     <div class="field"><label for="precio">Precio de venta <output id="oPrecio"></output></label><input type="range" id="precio"><small id="hPrecio"></small></div>
-    <div class="field"><label for="prod">Unidades que produces por semana <output id="oProd"></output></label><input type="range" id="prod"><small id="hProd"></small></div>
-    <div class="field"><label for="pub">Publicidad por semana <output id="oPub"></output></label><input type="range" id="pub" min="0" max="300" step="10"><small>Redes sociales, volantes, degustaciones. Ayuda, pero con un límite.</small></div>
+    <div class="field"><label for="prod">Unidades por semana <output id="oProd"></output></label><input type="range" id="prod"><small id="hProd"></small></div>
+    <div class="field"><label for="pub">Publicidad por semana <output id="oPub"></output></label><input type="range" id="pub" min="0" max="300" step="10"><small>Redes, volantes, degustaciones. Ayuda, pero con un límite.</small></div>
   </div>
   <div class="step"><p class="n">Paso 3</p><h3>Simula el mercado</h3>
-    <p class="note">Los resultados cambian al instante cuando mueves algo. Cada simulación trae eventos distintos.</p>
+    <p class="note">Los resultados cambian al instante. Cada simulación trae eventos distintos.</p>
     <div class="actions"><button class="btn" id="otra" type="button">Simular otra vez</button><button class="btn alt" id="guardar" type="button">Guardar en mi ranking</button></div>
   </div>
 </section>
 
-<section aria-label="Resultados" aria-live="polite">
-  <p class="n" style="margin:0 0 6px;color:var(--red);font-weight:700;font-size:14px">Paso 4 · Analiza tus resultados</p>
-  <div class="verdict" id="verdict"><div><h2 id="vTitle"></h2><p class="why" id="vWhy"></p></div><div class="big" id="vBig"></div></div>
+<section class="glass res" aria-label="Resultados" aria-live="polite">
+  <p class="n">Paso 4 · Tus resultados</p>
+  <div class="verdict" id="verdict"><div><span class="badge" id="vBadge"></span><h2 id="vTitle"></h2><p class="why" id="vWhy"></p></div><div class="big"><span id="vNum"></span><small>dinero en caja al final de la semana 8</small></div></div>
   <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Dinero en caja semana a semana"></svg></div>
-  <p class="note">Línea: dinero en caja al final de cada semana. Barras: ganancia o pérdida de la semana.</p>
+  <p class="note">Línea: dinero en caja cada semana. Barras: lo que ganaste o perdiste esa semana.</p>
   <div class="kpis" id="kpis"></div>
   <ul class="tips" id="tips"></ul>
-  <h3 style="margin:22px 0 8px">Libro de caja semana a semana</h3>
-  <div class="scroll"><table class="stack" id="tabla"><thead><tr><th>Semana</th><th>Evento</th><th>Vendidas</th><th>Ingresos</th><th>Gastos</th><th>Resultado</th><th>Caja</th></tr></thead><tbody></tbody></table></div>
+  <div class="ledger"><h3>Libro de caja semana a semana</h3>
+  <div class="scroll"><table class="stack" id="tabla"><thead><tr><th>Semana</th><th>Evento</th><th>Vendidas</th><th>Ingresos</th><th>Gastos</th><th>Resultado</th><th>Caja</th></tr></thead><tbody></tbody></table></div></div>
   <details class="calc"><summary>Cómo se calcula cada número</summary>
     <p><b>Ingresos</b> = unidades vendidas × precio.</p>
     <p><b>Gastos</b> = unidades producidas × costo por unidad + costos fijos (alquiler, servicios) + publicidad.</p>
-    <p><b>Resultado de la semana</b> = ingresos − gastos. Si es negativo, perdiste dinero esa semana.</p>
+    <p><b>Resultado de la semana</b> = ingresos − gastos. Si sale negativo, perdiste dinero esa semana.</p>
     <p><b>Margen por unidad</b> = precio − costo por unidad. Es lo que te queda de cada venta para pagar los costos fijos.</p>
-    <p><b>Punto de equilibrio</b> = (costos fijos + publicidad) ÷ margen por unidad. Son las unidades que debes vender cada semana para no perder.</p>
-    <p><b>Demanda</b>: depende del precio (si cobras más que el precio normal del mercado, compran menos), de la publicidad, del evento de la semana y de un poco de azar. Si el producto es perecible, lo que no vendes se pierde; si no lo es, queda en stock.</p>
-    <p><b>Caja</b> = capital inicial − equipamiento + la suma de los resultados semanales. Si llega a cero, el negocio se queda sin dinero.</p>
+    <p><b>Punto de equilibrio</b> = (costos fijos + publicidad) ÷ margen por unidad. Son las unidades que tienes que vender cada semana para no perder.</p>
+    <p><b>Demanda</b>: depende del precio (si cobras más que el precio normal del mercado, te compran menos), de la publicidad, del evento de la semana y de un poco de azar. Si el producto es perecible, lo que no vendes se pierde; si no, queda en stock.</p>
+    <p><b>Caja</b> = capital inicial − equipamiento + la suma de los resultados de cada semana. Si llega a cero, el negocio se queda sin dinero.</p>
   </details>
-  <details><summary>Mi ranking de simulaciones</summary><ol class="rank" id="rank"></ol><p class="note">Se guarda solo en este navegador.</p></details>
+  <details><summary>Mi ranking de simulaciones</summary><ol id="rank"></ol><p class="note">Se guarda solo en este navegador.</p></details>
 </section>
-</div></main>
-<footer class="band"><div class="wrap">Prototipo del proyecto «Simulador de emprendimiento» (Design Thinking). Los costos, precios y demandas son valores de ejemplo para practicar, no datos de un negocio real.</div></footer>
+</div>
+<footer>Prototipo del proyecto «Simulador de emprendimiento» (Design Thinking). Los costos, precios y demandas son valores de ejemplo para practicar, no datos de un negocio real.</footer>
+</div>
 </div>
 
 <script>
@@ -163,9 +225,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 const NEG=[
  {id:'cafe',n:'Cafetería',u:'taza',costo:2.5,ref:7,dem:180,fijos:350,per:true,inv:1200,d:'Alquiler de un local pequeño y máquina de café.'},
  {id:'ropa',n:'Tienda de ropa',u:'prenda',costo:25,ref:50,dem:30,fijos:300,per:false,inv:800,d:'Compras prendas al por mayor; lo que no vendes queda en stock.'},
- {id:'paste',n:'Pastelería',u:'porción',costo:3,ref:8,dem:150,fijos:250,per:true,inv:900,d:'Horno y utensilios; las porciones no vendidas se pierden.'},
- {id:'bowl',n:'Bowls saludables',u:'bowl',costo:7,ref:15,dem:70,fijos:200,per:true,inv:500,d:'Venta por delivery; pagas comisión fija a la app.'},
- {id:'polo',n:'Polos estampados',u:'polo',costo:18,ref:35,dem:35,fijos:120,per:false,inv:600,d:'Tienda online; estampas por pedido, el stock no se malogra.'}
+ {id:'paste',n:'Pastelería',u:'porción',costo:3,ref:8,dem:150,fijos:250,per:true,inv:900,d:'Horno y utensilios; las porciones que no vendes se pierden.'},
+ {id:'bowl',n:'Bowls saludables',u:'bowl',costo:7,ref:15,dem:70,fijos:200,per:true,inv:500,d:'Venta por delivery; pagas una comisión fija a la app.'},
+ {id:'polo',n:'Polos estampados',u:'polo',costo:18,ref:35,dem:35,fijos:120,per:false,inv:600,d:'Tienda online; estampas por pedido y el stock no se malogra.'}
 ];
 const EV=[
  {t:'Semana normal',d:1,c:1,p:.40},
@@ -177,13 +239,20 @@ const EV=[
  {t:'Feriado largo: poca gente',d:.7,c:1,p:.06}
 ];
 const CAP=3000,SEM=8,$=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const soles=v=>(v<0?'−':'')+'S/ '+Math.round(Math.abs(v)).toLocaleString('es-PE');
-let st={neg:NEG[0],seed:Date.now()%100000,res:null};
+let st={neg:NEG[0],seed:Date.now()%100000,res:null,anim:true,shown:CAP};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function contar(el,desde,hasta,ms){
+  if(RM){el.textContent=soles(hasta);return}
+  const t0=performance.now();cancelAnimationFrame(el._r);
+  const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=soles(desde+(hasta-desde)*e);if(k<1)el._r=requestAnimationFrame(f)};
+  el._r=requestAnimationFrame(f);
+}
 function setNeg(n,keep){
-  st.neg=n;
+  st.neg=n;st.anim=true;
   $('biz').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===n.id));
-  $('bizInfo').textContent=n.d+' Costo por '+n.u+': '+'S/ '+n.costo.toFixed(2)+'. Precio normal en el mercado: S/ '+n.ref+'.';
+  $('bizInfo').textContent=n.d+' Costo por '+n.u+': S/ '+n.costo.toFixed(2)+'. Precio normal en el mercado: S/ '+n.ref+'.';
   const p=$('precio');p.min=Math.max(1,Math.floor(n.costo*.6));p.max=Math.ceil(n.ref*2.2);p.step=n.ref<20?.5:1;
   const q=$('prod');q.min=0;q.max=Math.round(n.dem*2);q.step=n.dem>100?5:1;
   if(!keep){p.value=n.ref;q.value=Math.round(n.dem*1.15);$('pub').value=50}
@@ -208,37 +277,39 @@ function simular(){
   return {n,precio,q,pub,rows,tot,caja,quiebra,margen,pe,stock,gan:tot.ing-tot.gas,faltan:Math.max(0,tot.dem-tot.vend)};
 }
 function veredicto(R){
-  if(R.quiebra)return['bad','No funcionaría así','Te quedaste sin dinero en la semana '+R.quiebra+'. Revisa tu precio y cuánto produces.'];
-  if(R.gan>=R.n.inv)return['good','Tu negocio sería rentable','En 8 semanas ganaste '+soles(R.gan)+' y ya recuperaste lo que invertiste en equipamiento.'];
-  if(R.gan>0)return['','Puede funcionar con ajustes','Ganas '+soles(R.gan)+', pero todavía no recuperas los '+soles(R.n.inv)+' del equipamiento.'];
-  return['bad','No funcionaría así','En 8 semanas perdiste '+soles(-R.gan)+'. Tus gastos son mayores que tus ventas.'];
+  if(R.quiebra)return['bad','Te quedaste sin dinero','No funcionaría así','Te quedaste sin dinero en la semana '+R.quiebra+'. Revisa tu precio y cuánto produces.'];
+  if(R.gan>=R.n.inv)return['good','Rentable','Tu negocio sería rentable','En 8 semanas ganaste '+soles(R.gan)+' y ya recuperaste lo que invertiste en equipamiento.'];
+  if(R.gan>0)return['','Casi','Puede funcionar con ajustes','Ganas '+soles(R.gan)+', pero todavía no recuperas los '+soles(R.n.inv)+' del equipamiento.'];
+  return['bad','Pierdes dinero','No funcionaría así','En 8 semanas perdiste '+soles(-R.gan)+'. Tus gastos son mayores que tus ventas.'];
 }
 function consejos(R){
   const t=[],n=R.n;
   if(R.margen<=0)t.push(['','Tu precio no cubre el costo de cada '+n.u+'. Cada venta te hace perder dinero.']);
   else if(R.precio>n.ref*1.4)t.push(['','Tu precio está muy por encima del mercado (S/ '+n.ref+'). Muchos clientes prefieren a la competencia.']);
-  const pePromedio=R.tot.vend/SEM;
-  if(isFinite(R.pe)&&pePromedio<R.pe)t.push(['','Vendes en promedio '+Math.round(pePromedio)+' por semana y necesitas '+Math.ceil(R.pe)+' para no perder (punto de equilibrio).']);
+  const pp=R.tot.vend/SEM;
+  if(isFinite(R.pe)&&pp<R.pe)t.push(['','Vendes en promedio '+Math.round(pp)+' por semana y necesitas '+Math.ceil(R.pe)+' para no perder (punto de equilibrio).']);
   if(n.per&&R.tot.perd>R.tot.prod*.2)t.push(['','Se perdieron '+R.tot.perd+' unidades sin vender. Produce un poco menos.']);
   if(!n.per&&R.stock>R.q*1.5)t.push(['','Te quedaron '+R.stock+' unidades en stock: es dinero parado.']);
   if(R.faltan>R.tot.dem*.2)t.push(['','Hubo '+R.faltan+' clientes que no encontraron producto. Podrías producir más.']);
-  if(R.pub>200)t.push(['','La publicidad ayuda, pero después de cierto monto el efecto casi no crece.']);
+  if(R.pub>200)t.push(['','La publicidad ayuda, pero después de cierto monto casi no suma.']);
   if(!t.length)t.push(['g','Buen equilibrio entre precio, producción y publicidad. Prueba otra simulación para ver si aguanta eventos distintos.']);
   return t;
 }
 function draw(){
-  const s=$('chart'),R=st.res;if(!R)return;
-  const W=s.clientWidth,H=s.clientHeight,pl=W<520?44:64,pr=16,pt=18,pb=34;
+  const s=$('chart'),R=st.res;if(!R||!s.clientWidth)return;
+  const W=s.clientWidth,H=s.clientHeight,pl=W<520?44:62,pr=18,pt=20,pb=34;
   const vals=[CAP-R.n.inv,...R.rows.map(r=>r.caja)],bars=R.rows.map(r=>r.resu);
   let mx=Math.max(...vals,...bars,0),mn=Math.min(...vals,...bars,0);if(mx===mn)mx+=1;const pad=(mx-mn)*.1;mx+=pad;mn-=pad;
-  const y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb),x=i=>pl+i*(W-pl-pr)/SEM,bw=Math.max(6,(W-pl-pr)/SEM*.42);
-  let g='';const tk=W<520?3:5;
-  for(let i=0;i<=tk;i++){const v=mn+(mx-mn)*i/tk;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.round(v/100)/10}k</text>`}
-  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
-  bars.forEach((b,i)=>{const cx=x(i+1)-bw/2,y0=y(0),y1=y(b);g+=`<rect x="${cx-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${b<0?'var(--red)':'var(--slate)'}" opacity=".45"/>`});
-  const pts=vals.map((v,i)=>x(i)+','+y(v)).join(' ');
-  g+=`<polyline class="line" points="${pts}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
-  vals.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${v<0?'var(--red)':'var(--ink)'}"/>`;if(W>=520||i%2===0)g+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mute)">${i===0?'Inicio':'S'+i}</text>`});
+  const y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb),x=i=>pl+i*(W-pl-pr)/SEM,bw=Math.max(6,(W-pl-pr)/SEM*.42),A=st.anim&&!RM;
+  let g=`<defs><linearGradient id="cl" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#ff4fa3"/><stop offset="1" stop-color="#ffc857"/></linearGradient><linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fa3" stop-opacity=".28"/><stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/></linearGradient></defs>`;
+  const tk=W<520?3:5;
+  for(let i=0;i<=tk;i++){const v=mn+(mx-mn)*i/tk;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.round(v/100)/10}k</text>`}
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.45)"/>`;
+  bars.forEach((b,i)=>{const y0=y(0),y1=y(b);g+=`<rect class="${A?'grow'+(b<0?' n0':''):''}" style="animation-delay:${i*60}ms" x="${x(i+1)-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" rx="4" fill="${b<0?'var(--red)':'var(--cya)'}" opacity=".55"/>`});
+  const pts=vals.map((v,i)=>[x(i),y(v)]);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  g+=`<path d="M${pts.map(p=>p.join(',')).join(' L')} L${x(SEM)},${H-pb} L${pl},${H-pb}Z" fill="url(#ca)"/>`;
+  g+=`<polyline class="${A?'draw':''}" style="--len:${Math.ceil(len)}" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="url(#cl)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  vals.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${v<0?'var(--red)':'#fff'}" stroke="rgba(124,92,255,.6)" stroke-width="3"/>`;if(W>=520||i%2===0)g+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mute)">${i===0?'Inicio':'S'+i}</text>`});
   s.innerHTML=g;
 }
 function run(){
@@ -247,15 +318,15 @@ function run(){
   $('oProd').textContent=$('prod').value+' '+n.u+(+$('prod').value===1?'':'s');
   $('oPub').textContent=soles(+$('pub').value);
   $('hPrecio').textContent='Margen por '+n.u+': S/ '+R.margen.toFixed(2)+(R.margen<=0?' (pierdes en cada venta)':'');
-  $('hProd').textContent=isFinite(R.pe)?'Para no perder debes vender al menos '+Math.ceil(R.pe)+' por semana.':'Con este precio no hay punto de equilibrio.';
-  const [cl,ti,wh]=veredicto(R);
-  $('verdict').className='verdict '+cl;$('vTitle').textContent=ti;$('vWhy').textContent=wh;
-  $('vBig').innerHTML=soles(R.caja)+'<small>dinero en caja al final de la semana 8</small>';
+  $('hProd').textContent=isFinite(R.pe)?'Para no perder tienes que vender al menos '+Math.ceil(R.pe)+' por semana.':'Con este precio no hay punto de equilibrio.';
+  const [cl,bd,ti,wh]=veredicto(R);
+  $('verdict').className='verdict '+cl;$('vBadge').textContent=bd;$('vTitle').textContent=ti;$('vWhy').textContent=wh;
+  contar($('vNum'),st.shown,R.caja,st.anim?900:350);st.shown=R.caja;
   const K=[['Ingresos totales',soles(R.tot.ing)],['Gastos totales',soles(R.tot.gas)],['Ganancia o pérdida',soles(R.gan)],['Unidades vendidas',R.tot.vend.toLocaleString('es-PE')],['Punto de equilibrio',isFinite(R.pe)?Math.ceil(R.pe)+' por semana':'No existe']];
   $('kpis').innerHTML=K.map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
   $('tips').innerHTML=consejos(R).map(t=>`<li class="${t[0]}">${t[1]}</li>`).join('');
   $('tabla').tBodies[0].innerHTML=R.rows.map(r=>`<tr><td>${r.s}</td><td class="ev">${r.e}</td><td>${r.vend}</td><td>${soles(r.ing)}</td><td>${soles(r.gas)}</td><td class="${r.resu<0?'neg':''}">${soles(r.resu)}</td><td class="${r.caja<0?'neg':''}">${soles(r.caja)}</td></tr>`).join('');
-  draw();
+  draw();st.anim=false;
 }
 function rank(){
   let L=[];try{L=JSON.parse(localStorage.getItem('simRank')||'[]')}catch(e){}
@@ -265,15 +336,15 @@ function rank(){
 $('biz').innerHTML=NEG.map(n=>`<button type="button" data-id="${n.id}" aria-pressed="false">${n.n}</button>`).join('');
 $('biz').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setNeg(NEG.find(n=>n.id===b.dataset.id))});
 ['precio','prod','pub'].forEach(id=>$(id).addEventListener('input',run));
-$('otra').addEventListener('click',()=>{st.seed=Math.floor(Math.random()*100000);run()});
+$('otra').addEventListener('click',()=>{st.seed=Math.floor(Math.random()*100000);st.anim=true;run()});
 $('guardar').addEventListener('click',()=>{const L=rank(),R=st.res;L.push({n:R.n.n,p:R.precio,q:R.q,c:Math.round(R.caja)});L.sort((a,b)=>b.c-a.c);try{localStorage.setItem('simRank',JSON.stringify(L.slice(0,10)))}catch(e){}rank();$('guardar').textContent='Guardado';setTimeout(()=>$('guardar').textContent='Guardar en mi ranking',1500)});
-const ro=new ResizeObserver(draw);ro.observe($('fig'));
+const ro=new ResizeObserver(()=>draw());ro.observe($('fig'));
 setNeg(NEG[0]);rank();
-function vista(app){$('inicio').hidden=app;$('app').hidden=!app;window.scrollTo(0,0);if(app)draw()}
+function vista(app){$('inicio').hidden=app;$('app').hidden=!app;window.scrollTo(0,0);if(app){st.anim=true;draw();st.anim=false}}
 $('empezar').addEventListener('click',()=>{try{history.replaceState(null,'','#simulador')}catch(e){}vista(true)});
 $('volver').addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}vista(false)});
 vista(location.hash==='#simulador');
-
+setTimeout(()=>contar($('demoNum'),0,4120,1600),500);
 }
 </script>
 </body>
