@@ -6,6 +6,7 @@
 <meta name="description" content="Prueba tu idea de negocio antes de arriesgar tu dinero. Simulador de 8 semanas con costos, precio y punto de equilibrio.">
 <meta name="theme-color" content="#14213d">
 <title>Simulador de emprendimiento</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232850c8%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ES/%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap">
@@ -108,7 +109,7 @@ p,li,small,.hint{text-wrap:pretty}
 .field .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .field label{font-weight:700}
 .field .val{display:flex;align-items:center;gap:6px}
-.field .val .in{width:110px;min-height:42px;text-align:right}
+.field .val .in{width:110px;min-height:44px;text-align:right}
 .field small{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
 .field small.warn{color:var(--s50);font-weight:600}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
@@ -134,6 +135,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .cash.good .amt strong{color:var(--s10)}.cash.bad .amt strong{color:var(--s50)}.cash.mid .amt strong{color:#9a4f0e}
 .cash .amt span{color:var(--ink2);font-size:15px}
 .cash .amt span b{color:var(--ink)}
+.cash .split{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.cash .split b{color:var(--ink)}
+.cash .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cash.invalid .amt,.cash.invalid .split,.cash.invalid .cta,.res-invalid .figwrap,.res-invalid #libro{display:none}
+.dock .dd{font-weight:700}.dock .dd.up{color:var(--s10)}.dock .dd.down{color:var(--s50)}
 .figwrap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 8px}
 .figwrap h3{font-size:17px}
 .fig{position:relative;height:280px;margin-top:6px}
@@ -168,7 +174,7 @@ th{color:var(--ink2);font-weight:600;font-size:13px}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 td.ev{white-space:normal;color:var(--ink2);font-size:13.5px}
 td.neg{color:var(--s50);font-weight:700}td.pos{color:var(--s10);font-weight:700}
-tr.closed td{color:#8a93a8}
+tr.closed td{color:#5b6478}
 .rank{margin:0;padding-left:22px}.rank li{margin:6px 0;font-size:15px}
 .rank small{color:var(--ink2)}
 .scroll{overflow-x:auto}
@@ -179,7 +185,7 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 .dock .db{flex:none;padding:4px 10px;border-radius:99px;font-weight:800;font-size:13px;color:#fff;background:var(--ink2)}
 .dock.good .db{background:var(--s10)}.dock.mid .db{background:#9a4f0e}.dock.bad .db{background:var(--s50)}
 .dock .dc{flex:1;line-height:1.25}
-.dock .dc strong{display:block;font-size:20px;font-weight:800;font-stretch:85%}
+.dock .dc strong{font-size:20px;font-weight:800;font-stretch:85%}
 .dock .dc span{font-size:13px;color:var(--ink2)}
 .dock .link{flex:none}
 @media(max-width:920px){.app-on .dock{display:flex}}
@@ -239,13 +245,13 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 <p class="facts" id="bizInfo"></p>
 <div class="own-form" id="ownForm" hidden>
   <div class="full"><label for="oNom">¿Qué vendes?</label><input class="in" id="oNom" type="text" maxlength="30" value="Mi producto" autocomplete="off"></div>
-  <div><label for="oCosto">Costo por unidad (S/)</label><input class="in" id="oCosto" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" value="4"><small>Lo que gastas en hacer una unidad.</small></div>
-  <div><label for="oRef">Precio de la competencia (S/)</label><input class="in" id="oRef" type="number" inputmode="decimal" min="0.5" max="1000" step="0.5" value="10"><small>A cuánto venden lo mismo otros.</small></div>
-  <div><label for="oFijos">Gastos fijos por semana (S/)</label><input class="in" id="oFijos" type="number" inputmode="decimal" min="0" max="5000" step="10" value="150"><small>Alquiler, luz, internet, transporte.</small></div>
-  <div><label for="oInv">Equipamiento inicial (S/)</label><input class="in" id="oInv" type="number" inputmode="decimal" min="0" max="2900" step="50" value="500"><small>Lo que compras una sola vez para empezar.</small></div>
-  <div class="full"><label for="oDem">Clientes por semana si cobras como la competencia</label><input class="in" id="oDem" type="number" inputmode="numeric" min="1" max="2000" step="1" value="60"><small>Tu mejor cálculo. Pregunta a tus posibles clientes.</small></div>
+  <div><label for="oCosto">Costo por unidad (S/)</label><input class="in" id="oCosto" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" value="4" aria-describedby="eoCosto"><small>Lo que gastas en hacer una unidad.</small><p class="err" id="eoCosto" hidden></p></div>
+  <div><label for="oRef">Precio de la competencia (S/)</label><input class="in" id="oRef" type="number" inputmode="decimal" min="0.5" max="1000" step="0.5" value="10" aria-describedby="eoRef"><small>A cuánto venden lo mismo otros.</small><p class="err" id="eoRef" hidden></p></div>
+  <div><label for="oFijos">Gastos fijos por semana (S/)</label><input class="in" id="oFijos" type="number" inputmode="decimal" min="0" max="5000" step="10" value="150" aria-describedby="eoFijos"><small>Alquiler, luz, internet, transporte.</small><p class="err" id="eoFijos" hidden></p></div>
+  <div><label for="oInv">Equipamiento inicial (S/)</label><input class="in" id="oInv" type="number" inputmode="decimal" min="0" max="2900" step="50" value="500" aria-describedby="eoInv"><small>Lo que compras una sola vez para empezar.</small><p class="err" id="eoInv" hidden></p></div>
+  <div class="full"><label for="oDem">Clientes por semana si cobras como la competencia</label><input class="in" id="oDem" type="number" inputmode="numeric" min="1" max="2000" step="1" value="60" aria-describedby="eoDem"><small>Tu mejor cálculo. Pregunta a tus posibles clientes.</small><p class="err" id="eoDem" hidden></p></div>
   <label class="chk full"><input id="oPer" type="checkbox" checked> Se malogra si no lo vendo esa semana (comida, flores)</label>
-  <p class="err full" id="oErr" role="alert" hidden></p>
+  <p class="err full" id="oErr" hidden></p>
 </div>
 </section>
 
@@ -258,7 +264,7 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 <div class="field"><div class="top"><label for="pub">Publicidad por semana</label><span class="val"><span aria-hidden="true">S/</span><input class="in" id="pubN" type="number" inputmode="numeric" aria-label="Publicidad por semana en soles"></span></div>
 <input type="range" id="pub" min="0" max="300" step="10"><small>Redes, volantes, degustaciones. Ayuda a vender más, pero después de unos S/ 150 casi no suma.</small></div>
 <div class="actions">
-<button class="btn" id="otra" type="button">Probar con otras semanas</button>
+<button class="btn sec" id="otra" type="button">Probar con otras semanas</button>
 <button class="btn sec" id="reset" type="button">Volver a los valores iniciales</button>
 </div>
 <p class="hint" style="margin:10px 0 0">"Probar con otras semanas" cambia los eventos al azar (ferias, lluvias, competencia) para ver si tu plan aguanta.</p>
@@ -272,11 +278,13 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 <h2 id="vTitle"></h2>
 <p class="why" id="vWhy"></p>
 <div class="amt"><strong class="num" id="vNum">S/ 0</strong><span>en caja al final de la semana 8.<br>Empezaste con <b class="num">S/ 3,000</b>: <b class="num" id="vDiff"></b></span></div>
+<p class="split" id="vSplit"></p>
+<div class="cta" id="vCta" hidden><button class="btn" id="guardar2" type="button">Guardar este intento</button><button class="btn sec" id="otra2" type="button">¿Aguanta otras semanas?</button></div>
 </div>
 
 <div class="figwrap">
 <h3>Tu dinero en caja, semana a semana</h3>
-<div class="legend"><span><i></i>Dinero en caja</span><span><i class="d"></i>Lo que pusiste (S/ 3,000)</span></div>
+<div class="legend"><span><i></i>Dinero en caja</span><span><i class="d"></i>Lo que pusiste (S/ 3,000)</span><span id="legIni"></span></div>
 <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Gráfico del dinero en caja en cada semana"></svg></div>
 </div>
 
@@ -284,7 +292,7 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 <ul class="tips" id="tips"></ul>
 
 <details id="libro"><summary>Ver semana a semana (libro de caja)</summary><div class="dbody">
-<div class="scroll"><table class="stack" id="tabla"><thead><tr><th>Semana</th><th>Qué pasó</th><th>Vendidas</th><th>Vendiste</th><th>Gastaste</th><th>Resultado</th><th>Caja</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table class="stack" id="tabla"><thead><tr><th>Semana</th><th>Qué pasó</th><th>Unidades</th><th>Vendiste (S/)</th><th>Gastaste (S/)</th><th>Resultado</th><th>Caja</th></tr></thead><tbody></tbody></table></div>
 </div></details>
 
 <details><summary>Cómo se calcula cada número</summary><div class="dbody">
@@ -309,7 +317,7 @@ footer{padding:20px 0 120px;color:var(--ink2);font-size:13.5px;border-top:1px so
 </div>
 </div>
 <footer><div class="wrap">Prototipo del proyecto «Simulador de emprendimiento» (Design Thinking). Los costos, precios y clientes son valores de ejemplo para practicar, no datos de un negocio real.</div></footer>
-<div class="dock" id="dock"><span class="db" id="dBadge"></span><div class="dc"><strong class="num" id="dNum"></strong><span id="dTxt"></span></div><button class="link" id="dVer" type="button">Ver detalle</button></div>
+<div class="dock" id="dock"><span class="db" id="dBadge"></span><div class="dc"><strong class="num" id="dNum"></strong> <span class="dd num" id="dDelta"></span><br><span id="dTxt"></span></div><button class="link" id="dVer" type="button">Ver detalle</button></div>
 </div>
 <p class="sr" id="anuncio" aria-live="polite"></p>
 
@@ -363,8 +371,8 @@ function own(){
   const v=id=>parseFloat($(id).value);
   const n={id:'own',n:($('oNom').value.trim()||'Mi producto'),u:'unidad',us:'unidades',costo:v('oCosto'),ref:v('oRef'),fijos:v('oFijos'),inv:v('oInv'),dem:Math.round(v('oDem')),per:$('oPer').checked,d:''};
   const errs=[];
-  [['oCosto',n.costo>0,'El costo por unidad debe ser mayor que 0.'],['oRef',n.ref>0,'El precio de la competencia debe ser mayor que 0.'],['oFijos',n.fijos>=0,'Los gastos fijos no pueden ser negativos.'],['oInv',n.inv>=0&&n.inv<CAP,'El equipamiento debe ser menor que S/ 3,000, tu dinero inicial.'],['oDem',n.dem>=1,'Escribe cuántos clientes esperas por semana (1 o más).']].forEach(([id,ok,m])=>{$(id).setAttribute('aria-invalid',!ok);if(!ok)errs.push(m)});
-  $('oErr').hidden=!errs.length;$('oErr').textContent=errs.join(' ');
+  [['oCosto',n.costo>0,'Escribe un costo mayor que 0. Ejemplo: 4.'],['oRef',n.ref>0,'Escribe un precio mayor que 0. Ejemplo: 10.'],['oFijos',n.fijos>=0,'Escribe 0 o más. Si no pagas alquiler, pon 0.'],['oInv',n.inv>=0&&n.inv<CAP,'Debe ser menor que S/ 3,000, tu dinero inicial.'],['oDem',n.dem>=1,'Escribe 1 o más clientes por semana.']].forEach(([id,ok,m])=>{$(id).setAttribute('aria-invalid',!ok);$('e'+id).hidden=ok;$('e'+id).textContent=ok?'':m;if(!ok)errs.push(m)});
+  $('oErr').hidden=!errs.length;$('oErr').textContent=errs.length?'Corrige los campos marcados en rojo para ver tu resultado.':'';
   return errs.length?null:n;
 }
 function rango(n){
@@ -427,13 +435,15 @@ function draw(){
   const vals=[CAP-R.n.inv,...R.rows.map(r=>r.caja)];
   let mx=Math.max(...vals,CAP),mn=Math.min(...vals,0);const pad=(mx-mn)*.08;mx+=pad;mn=mn<0?mn-pad:0;
   const y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb),x=i=>pl+i*(W-pl-pr)/SEM,A=st.anim&&!RM,col=R.caja>CAP?'#1d7a52':R.quiebra?'#b8392f':'#2850c8';
-  let g='';const tk=W<520?3:4;
-  for(let i=0;i<=tk;i++){const v=mn+(mx-mn)*i/tk;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e9ef"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#46506a">${eje(v)}</text>`}
+  let g='';const raw=(mx-mn)/(W<520?3:4),pw=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(m=>m*pw).find(s=>s>=raw);
+  for(let v=Math.ceil(mn/step)*step;v<=mx;v+=step){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e9ef"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#46506a">${eje(v)}</text>`}
   if(mn<0)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#b8392f" stroke-opacity=".5"/>`;
   g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(CAP)}" y2="${y(CAP)}" stroke="#b88a12" stroke-width="2" stroke-dasharray="6 5"/>`;
   const pts=vals.map((v,i)=>[x(i),y(v)]);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
   g+=`<polyline class="${A?'draw':''}" style="--len:${Math.ceil(len)}" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   vals.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#fff" stroke="${v<0?'#b8392f':col}" stroke-width="2.5"/>`;if(W>=520||i%2===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="#46506a">${i===0?'Inicio':'Sem '+i}</text>`});
+  $('legIni').textContent=`Inicio = S/ 3,000 − equipamiento ${soles(R.n.inv)}`;
+  s.setAttribute('aria-label',`Gráfico: empiezas con ${soles(vals[0])} y terminas la semana 8 con ${soles(R.caja)}.`);
   s.innerHTML=g;
 }
 let tAn;
@@ -441,7 +451,9 @@ function anunciar(t){clearTimeout(tAn);tAn=setTimeout(()=>{$('anuncio').textCont
 function kpi(id,label,val,cls,exp){return `<div class="kpi"><div class="k"><span>${label}</span><button class="q" type="button" aria-expanded="false" aria-controls="e-${id}" aria-label="Cómo se calcula: ${label}">?</button></div><div class="v num ${cls}">${val}</div><p class="exp" id="e-${id}" hidden>${exp}</p></div>`}
 function run(){
   const n=st.neg;
-  if(n.invalid){$('vBadge').textContent='Faltan datos';$('vTitle').textContent='Revisa los datos de tu idea';$('vWhy').textContent=$('oErr').textContent;$('cash').className='cash';$('kpis').innerHTML='';$('tips').innerHTML='';return}
+  $('resultados').classList.toggle('res-invalid',!!n.invalid);
+  if(n.invalid){st.res=null;$('vBadge').textContent='Faltan datos';$('vTitle').textContent='Completa los datos de tu idea';$('vWhy').textContent='Corrige los campos marcados en rojo en el Paso 1 y aquí aparecerá tu resultado.';$('cash').className='cash invalid';$('kpis').innerHTML='';$('tips').innerHTML='';$('chart').innerHTML='';$('tabla').tBodies[0].innerHTML='';$('hPrecio').textContent='';$('hProd').textContent='';
+    const dk=$('dock');dk.className='dock';$('dBadge').textContent='Faltan datos';$('dNum').textContent='';$('dDelta').textContent='';$('dTxt').textContent='Completa los datos de tu idea';anunciar('Faltan datos de tu idea.');return}
   const R=simular();st.res=R;
   const p=+$('precio').value,q=+$('prod').value,pub=+$('pub').value;
   $('precioN').value=p;$('prodN').value=q;$('pubN').value=pub;
@@ -452,7 +464,10 @@ function run(){
   const [cl,bd,ti,wh]=veredicto(R);
   $('cash').className='cash '+cl;$('vBadge').textContent=bd;$('vTitle').textContent=ti;$('vWhy').textContent=wh;
   const diff=R.caja-CAP;$('vDiff').textContent=(diff>=0?'ganaste ':'te faltan ')+soles(Math.abs(diff));
-  contar($('vNum'),st.shown,R.caja,st.anim?1000:300);st.shown=R.caja;
+  $('vSplit').innerHTML=`Semanas: <b class="num">${R.gan>=0?'+':''}${soles(R.gan)}</b> · Equipamiento: <b class="num">−${soles(R.n.inv)}</b> · Caja final: <b class="num">${soles(R.caja)}</b>`;
+  $('vCta').hidden=cl!=='good';
+  const prev=st.shown;contar($('vNum'),st.shown,R.caja,st.anim?1000:300);st.shown=R.caja;
+  const dl=Math.round(R.caja-prev),dd=$('dDelta');dd.textContent=st.anim||!dl?'':(dl>0?'+':'−')+soles(Math.abs(dl)).replace('S/ ','S/ ');dd.className='dd num '+(dl>0?'up':'down');
   if(st.anim&&!RM){const h=$('holo');h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}
   const pe=isFinite(R.pe)?Math.ceil(R.pe)+' por semana':'Ninguna alcanza';
   $('kpis').innerHTML=
@@ -463,21 +478,22 @@ function run(){
   $('tips').innerHTML=consejos(R).map(t=>`<li class="${t[0]}">${t[1]}</li>`).join('');
   $('tabla').tBodies[0].innerHTML=R.rows.map(r=>`<tr class="${r.closed?'closed':''}"><td>${r.s}</td><td class="ev">${r.e}</td><td>${r.vend}</td><td>${soles(r.ing)}</td><td>${soles(r.gas)}</td><td class="${r.resu<0?'neg':r.resu>0?'pos':''}">${r.closed?'—':soles(r.resu)}</td><td class="${r.caja<0?'neg':''}">${soles(r.caja)}</td></tr>`).join('');
   const dk=$('dock');dk.className='dock '+cl;$('dBadge').textContent=bd;$('dNum').textContent=soles(R.caja);$('dTxt').textContent=isFinite(R.pe)?`en caja · mínimo ${Math.ceil(R.pe)} por semana`:'en caja · el precio no cubre el costo';
-  anunciar(`${bd}. Caja final ${soles(R.caja)}. ${ti}.`);
+  anunciar(`${bd}. Caja final ${soles(R.caja)}. ${ti.replace(/[.!¡]/g,'')}.`);
   draw();st.anim=false;
-  save('simState',{neg:n.id,p,q,pub,own:{nom:$('oNom').value,c:$('oCosto').value,r:$('oRef').value,f:$('oFijos').value,i:$('oInv').value,d:$('oDem').value,per:$('oPer').checked}});
+  save('simState',{seed:st.seed,neg:n.id,p,q,pub,own:{nom:$('oNom').value,c:$('oCosto').value,r:$('oRef').value,f:$('oFijos').value,i:$('oInv').value,d:$('oDem').value,per:$('oPer').checked}});
 }
 function rank(){
   const L=load('simRank2',[]);
-  $('rank').innerHTML=L.length?L.map(r=>`<li><b>${r.n}</b>: caja final <b class="num">${soles(r.c)}</b><br><small>Precio ${soles2(r.p)}, ${r.q} por semana, publicidad ${soles(r.pub)} · ${r.f}</small></li>`).join(''):'<li>Aún no guardas intentos. Cuando superes el reto, guárdalo aquí.</li>';
+  $('rank').innerHTML=L.length?L.map(r=>`<li><b>${r.n}</b>: caja final <b class="num">${soles(r.c)}</b><br><small>Precio ${soles2(r.p)}, ${r.q} por semana, publicidad ${soles(r.pub)} · ${r.f}</small></li>`).join(''):'<li>Aún no guardas intentos. Guárdalos para compararlos.</li>';
   $('borrar').hidden=!L.length;return L;
 }
 /* eventos */
 $('biz').innerHTML=NEG.map(n=>`<button type="button" data-id="${n.id}" aria-pressed="false">${n.n}</button>`).join('')+`<button type="button" class="own" data-id="own" aria-pressed="false">Mi propia idea: escribir mis costos</button>`;
 $('biz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setNeg(b.dataset.id==='own'?{id:'own'}:NEG.find(n=>n.id===b.dataset.id))});
-['oNom','oCosto','oRef','oFijos','oInv','oDem','oPer'].forEach(id=>$(id).addEventListener('input',()=>setNeg({id:'own'})));
+['oNom','oCosto','oRef','oFijos','oInv','oDem','oPer'].forEach(id=>$(id).addEventListener('input',()=>setNeg({id:'own'},true)));
 ['precio','prod','pub'].forEach(id=>{$(id).addEventListener('input',run);$(id+'N').addEventListener('change',()=>{const r=$(id),v=Math.min(+r.max,Math.max(+r.min,+$(id+'N').value||0));r.value=v;run()})});
-$('otra').addEventListener('click',()=>{st.seed=Math.floor(Math.random()*1e5);st.anim=true;run()});
+const otraF=()=>{st.seed=Math.floor(Math.random()*1e5);st.anim=true;run()};$('otra').addEventListener('click',otraF);$('otra2').addEventListener('click',otraF);
+$('guardar2').addEventListener('click',()=>{$('guardar').click();$('guardar').closest('details').open=true;$('guardar2').textContent='Guardado en tu ranking'});
 $('reset').addEventListener('click',()=>{iniciales(st.neg);st.anim=true;run()});
 $('kpis').addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$(b.getAttribute('aria-controls')).hidden=!o});
 $('guardar').addEventListener('click',()=>{const R=st.res;if(!R||R.invalid)return;const L=load('simRank2',[]);const k=[R.n.n,R.precio,R.q,R.pub,Math.round(R.caja)].join('|');
@@ -494,7 +510,7 @@ $('empezar').addEventListener('click',()=>{try{history.pushState(null,'','#simul
 $('volver').addEventListener('click',()=>{if(location.hash==='#simulador'&&history.length>1)history.back();else vista(false,true)});
 addEventListener('popstate',()=>vista(location.hash==='#simulador',true));
 /* restaurar */
-const S=load('simState',null);
+const S=load('simState',null);if(S&&S.seed!=null)st.seed=S.seed;
 if(S&&S.own){$('oNom').value=S.own.nom;$('oCosto').value=S.own.c;$('oRef').value=S.own.r;$('oFijos').value=S.own.f;$('oInv').value=S.own.i;$('oDem').value=S.own.d;$('oPer').checked=S.own.per}
 const n0=S?(S.neg==='own'?{id:'own'}:NEG.find(n=>n.id===S.neg)||NEG[0]):NEG[0];
 setNeg(n0);
